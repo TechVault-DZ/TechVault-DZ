@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechVault DZ - المتجر الرقمي للبرمجيات</title>
-    <meta name="description" content="TechVault DZ: الخزنة الجزائرية للبرمجيات والتطبيقات. حمّل تطبيقات أندرويد وبرامج مجانية: Map Suite، تسيير الديون، حاسبة الرسوم العقارية، إدارة معرض سيارات. صنع في الجزائر.">
+    <meta name="description" content="TechVault DZ: الخزنة الجزائرية للبرمجيات والتطبيقات. حمّل تطبيقات أندرويد وبرامج: Map Suite، تسيير الديون، حاسبة الرسوم العقارية، إدارة معرض سيارات. صنع في الجزائر.">
     <meta name="keywords" content="TechVault DZ, تطبيقات أندرويد, برمجيات جزائرية, تحميل تطبيقات, Map Suite, تسيير الديون, الجزائر">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#059669">
     <link rel="canonical" href="https://techvault-dz.github.io/TechVault-DZ/">
     <link rel="icon" href="logo.png">
     <meta property="og:type" content="website">
@@ -33,65 +34,132 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>tailwind.config = { darkMode: 'class' };</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>body { font-family: 'Cairo', sans-serif; }</style>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        .card-anim { animation: fadeUp .55s cubic-bezier(.2,.7,.2,1) both; }
+        .hero-text { background: linear-gradient(90deg, #059669, #0d9488 50%, #0891b2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .bg-blobs::before, .bg-blobs::after { content: ""; position: fixed; z-index: -1; border-radius: 9999px; filter: blur(90px); opacity: .35; pointer-events: none; }
+        .bg-blobs::before { width: 380px; height: 380px; top: -120px; inset-inline-start: -100px; background: #34d399; }
+        .bg-blobs::after { width: 340px; height: 340px; bottom: -120px; inset-inline-end: -100px; background: #22d3ee; }
+        .dark .bg-blobs::before, .dark .bg-blobs::after { opacity: .12; }
+        .social-btn { transition: transform .25s ease, box-shadow .25s ease; }
+        .social-btn:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 10px 22px -8px rgba(0,0,0,.45); }
+        .desc-clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+        ::-webkit-scrollbar { height: 6px; width: 8px; } ::-webkit-scrollbar-thumb { background: #10b98166; border-radius: 9999px; }
+    </style>
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-300">
+<body class="bg-blobs bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-300 antialiased">
 
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800">
-        <div class="max-w-6xl mx-auto px-2 sm:px-4 h-16 sm:h-20 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 cursor-pointer group min-w-0" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <!-- ================= Header ================= -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/75 dark:bg-gray-950/75 border-b border-gray-200/70 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 cursor-pointer group min-w-0" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
                 <img src="logo.png" alt="TechVault DZ Logo" class="h-9 sm:h-12 w-auto object-contain rounded-xl shadow-sm group-hover:scale-105 transition-transform duration-300 flex-shrink-0" onerror="this.onerror=null; this.src='https://via.placeholder.com/150?text=TechVault+DZ';">
                 <div class="min-w-0 truncate">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                        <h1 class="font-bold text-base sm:text-xl tracking-tight text-emerald-800 dark:text-emerald-400 truncate" data-i18n="siteTitle">TechVault</h1>
-                        <span class="text-[10px] sm:text-xs bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300 px-1.5 py-0.5 rounded-full font-bold">DZ 🇩🇿</span>
+                        <h1 class="font-extrabold text-base sm:text-xl tracking-tight text-emerald-700 dark:text-emerald-400 truncate" data-i18n="siteTitle">TechVault</h1>
+                        <span class="text-[10px] sm:text-xs bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 px-1.5 py-0.5 rounded-full font-bold">DZ 🇩🇿</span>
                     </div>
                     <p class="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 truncate" data-i18n="siteSubtitle">الخزنة الجزائرية للبرمجيات والتطبيقات</p>
                 </div>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0">
-                <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg sm:rounded-xl px-2 sm:px-3 py-1 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-800 dark:text-gray-200">
-                    <option value="ar">العربية 🇩🇿</option>
-                    <option value="fr">Français</option>
-                    <option value="en">English</option>
-                </select>
-                <button onclick="toggleTheme()" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition flex-shrink-0">
-                    <i id="themeIcon" class="fa-solid fa-moon text-xs sm:text-sm text-gray-600 dark:text-gray-400"></i>
+                <div class="relative">
+                    <i class="fa-solid fa-globe absolute top-1/2 -translate-y-1/2 start-2.5 text-[11px] text-emerald-600 pointer-events-none"></i>
+                    <select id="langSelect" onchange="onLangSelect(this.value)" aria-label="Language" class="appearance-none bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl ps-7 pe-3 py-1.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-800 dark:text-gray-200 shadow-sm cursor-pointer">
+                        <option value="ar">العربية</option>
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <button onclick="toggleTheme()" aria-label="Theme" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 transition flex-shrink-0">
+                    <i id="themeIcon" class="fa-solid fa-moon text-sm text-gray-600 dark:text-gray-400"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 py-8">
-        <div class="mb-8 space-y-4">
+    <main class="max-w-6xl mx-auto px-4 pt-10 pb-6">
+        <!-- ================= Hero ================= -->
+        <section class="text-center mb-10">
+            <h2 class="hero-text text-3xl sm:text-5xl font-extrabold leading-tight mb-4" data-i18n="heroTitle">حمّل تطبيقاتك من مكان واحد</h2>
+            <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto text-sm sm:text-base" data-i18n="heroSub"></p>
+        </section>
+
+        <div class="mb-9 space-y-5">
             <div class="relative max-w-xl mx-auto">
-                <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 right-4 text-gray-400"></i>
-                <input type="text" id="searchInput" oninput="filterProducts()" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن برنامج أو تطبيق..." class="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl px-12 py-3.5 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+                <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 start-5 text-gray-400"></i>
+                <input type="text" id="searchInput" oninput="filterProducts()" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن برنامج أو تطبيق..." class="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl ps-12 pe-4 py-4 shadow-lg shadow-emerald-900/5 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
             </div>
-            <div class="flex justify-center gap-2" id="categoryTabs">
-                <button onclick="setCategory('all')" id="cat-all" class="px-5 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white shadow-md shadow-emerald-600/20 transition" data-i18n="allApps">الكل</button>
-                <button onclick="setCategory('desktop')" id="cat-desktop" class="px-5 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition" data-i18n="desktopApps">برامج الكمبيوتر</button>
-                <button onclick="setCategory('android')" id="cat-android" class="px-5 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition" data-i18n="androidApps">تطبيقات الأندرويد</button>
+            <div class="flex flex-wrap justify-center gap-2" id="categoryTabs">
+                <button onclick="setCategory('all')" id="cat-all" data-i18n="allApps">الكل</button>
+                <button onclick="setCategory('desktop')" id="cat-desktop" data-i18n="desktopApps">برامج الكمبيوتر</button>
+                <button onclick="setCategory('android')" id="cat-android" data-i18n="androidApps">تطبيقات الأندرويد</button>
             </div>
         </div>
         <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </main>
 
-    <footer class="border-t border-gray-200 dark:border-gray-800 mt-20 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
-        <p class="mb-2"><i class="fa-solid fa-eye text-emerald-600"></i> <span data-i18n="visitors">عدد الزوار</span>: <strong id="visitorCount" class="text-gray-700 dark:text-gray-200">…</strong></p>
-        <p>&copy; 2026 <span data-i18n="siteTitle">TechVault DZ</span>. <span data-i18n="footerText">صنع في الجزائر 🇩🇿</span></p>
+    <!-- ================= Footer / Contact ================= -->
+    <footer class="mt-20 border-t border-gray-200 dark:border-gray-800 bg-white/60 dark:bg-gray-900/60 backdrop-blur">
+        <div class="max-w-6xl mx-auto px-4 py-12">
+            <div class="grid gap-10 md:grid-cols-3 items-start text-center md:text-start">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 justify-center md:justify-start mb-3">
+                        <img src="logo.png" alt="" class="h-11 w-auto rounded-xl shadow-sm" onerror="this.style.display='none'">
+                        <span class="font-extrabold text-xl text-emerald-700 dark:text-emerald-400">TechVault DZ</span>
+                    </div>
+                    <p class="text-sm text-gray-500 dark:text-gray-400" data-i18n="siteSubtitle"></p>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-800 dark:text-gray-100" data-i18n="contactUs">تواصل معنا</h4>
+                    <div class="space-y-3 text-sm">
+                        <a href="tel:+213553762791" class="flex items-center gap-3 justify-center md:justify-start group">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center group-hover:scale-110 transition"><i class="fa-solid fa-phone"></i></span>
+                            <span dir="ltr" class="font-semibold text-gray-700 dark:text-gray-200 group-hover:text-emerald-600">+213 553 76 27 91</span>
+                        </a>
+                        <a href="mailto:k9.samir76@gmail.com" class="flex items-center gap-3 justify-center md:justify-start group">
+                            <span class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 flex items-center justify-center group-hover:scale-110 transition"><i class="fa-solid fa-envelope"></i></span>
+                            <span dir="ltr" class="font-semibold text-gray-700 dark:text-gray-200 group-hover:text-emerald-600 break-all">k9.samir76@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Social -->
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-800 dark:text-gray-100" data-i18n="followUs">تابعنا</h4>
+                                    <div class="flex items-center gap-3 justify-center md:justify-start">
+                        <a href="https://www.facebook.com/share/1W1kWf4EzE/" target="_blank" rel="noopener" aria-label="Facebook" class="social-btn w-11 h-11 rounded-2xl bg-[#1877F2] text-white flex items-center justify-center text-lg"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://youtube.com/@techvault-dz?si=4G8PjfAKzga2fEu4" target="_blank" rel="noopener" aria-label="YouTube" class="social-btn w-11 h-11 rounded-2xl bg-[#FF0000] text-white flex items-center justify-center text-lg"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://www.tiktok.com/@user6763058290047?_r=1&amp;_t=ZS-9BmyAw5XivF" target="_blank" rel="noopener" aria-label="TikTok" class="social-btn w-11 h-11 rounded-2xl bg-black dark:bg-gray-700 text-white flex items-center justify-center text-lg"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://wa.me/213553762791" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-btn w-11 h-11 rounded-2xl bg-[#25D366] text-white flex items-center justify-center text-xl"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-gray-500 dark:text-gray-400">
+                <p><i class="fa-solid fa-eye text-emerald-600"></i> <span data-i18n="visitors">عدد الزوار</span>: <strong id="visitorCount" class="text-gray-700 dark:text-gray-200">…</strong></p>
+                <p>&copy; 2026 TechVault DZ</p>
+            </div>
+        </div>
     </footer>
 
     <!-- ============ Screenshots Gallery Modal ============ -->
     <div id="galleryModal" class="fixed inset-0 z-[100] hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4" onclick="closeGallery(event)">
         <div class="relative max-w-5xl w-full" onclick="event.stopPropagation()">
-            <button onclick="closeGallery()" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/10 hover:bg-red-500 text-white text-xl transition flex items-center justify-center">
+            <button onclick="closeGallery()" class="absolute -top-12 end-0 w-10 h-10 rounded-full bg-white/10 hover:bg-red-500 text-white text-xl transition flex items-center justify-center">
                 <i class="fa-solid fa-times"></i>
             </button>
             <div class="bg-gray-900 rounded-3xl overflow-hidden shadow-2xl">
-                <div class="flex items-center justify-center bg-black min-h-[300px]">
+                <div class="relative flex items-center justify-center bg-black min-h-[300px]">
+                    <button onclick="galleryStep(-1)" aria-label="Previous" class="absolute start-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/50 hover:bg-emerald-600 text-white flex items-center justify-center transition"><i class="fa-solid fa-chevron-left rtl:fa-chevron-right"></i></button>
                     <img id="galleryMainImg" src="" alt="" class="max-h-[70vh] w-auto object-contain">
+                    <button onclick="galleryStep(1)" aria-label="Next" class="absolute end-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/50 hover:bg-emerald-600 text-white flex items-center justify-center transition"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
                 <div id="galleryThumbs" class="flex gap-2 overflow-x-auto p-3 bg-gray-800"></div>
             </div>
@@ -106,6 +174,7 @@
         "icon": "fa-solid fa-code",
         "color": "from-blue-500 to-indigo-600",
         "image": "map.png",
+        "playstore_url": "",   // ضع رابط Google Play هنا ليظهر الزر
         "download_url": "https://drive.google.com/file/d/1zC2N3m-fp7KQFJS_2Rwkp0YpWJ-pj97Z/view?usp=drivesdk",
         "guide_url": "5KncMjSx7ERZMqUKiEmZC4uM_5CXFvjJ/view?usp=drivesdk",
         "screenshots": [
@@ -135,8 +204,8 @@
         },
         "desc": {
             "ar": "يُعد تطبيق Map Suite تطبيق أندرويد احترافي يجمع أداتين رئيسيتين في واجهة واحدة سلسة للمهندسين، الباحثين، والمحترفين في الميدان:  \n​أداة Map Downloader: تتيح تنزيل خرائط وبلاطات (Tiles) عبر الإنترنت (عادية، أقمار صناعية، أو مدمجة) لاستخدامها دون إنترنت، مع إمكانية إدارة المناطق المحفوظة وتصديرها بصيغ احترافية مثل MBTiles و GeoTIFF المتوافقة مع برامج نظم المعلومات الجغرافية (GIS).  \n​أداة Georeferencer: تتيح ربط صور الخرائط والمسح الضوئي بإحداثيات جغرافية حقيقية (نظام WGS 84 و UTM) باستخدام نقاط التحكم (GCPs)، مع دعم ميزات متقدمة مثل حساب خطأ الدقة (RMSE) وقص الخرائط (Crop).",
-            "fr": "Map Suite est une application Android professionnelle qui combine deux outils clés en une interface transparente pour les ingénieurs, les chercheurs et les professionnels du domaine :  \n​Téléchargeur de cartes : il permet de télécharger des cartes et des tuiles en ligne (régulières, par satellite ou intégrées) pour une utilisation hors ligne, avec la possibilité de gérer les zones enregistrées et de les exporter dans des formats professionnels tels que MBTiles et GeoTIFF compatibles avec les logiciels de systèmes d'information géographique (SIG).  \n​Georeferencer : permet de relier des images cartographiques et numérisées à des coordonnées géographiques réelles (WGS 84 et UTM) à l'aide d'un point d'intérêt",
-            "en": "Map Suite is a professional Android app that combines two key tools into one seamless interface for engineers, researchers, and professionals in the field:  \n​Map Downloader: It allows downloading maps and tiles online (regular, satellite, or built-in) for offline use, with the ability to manage saved areas and export them in professional formats such as MBTiles and GeoTIFF compatible with Geographic Information Systems (GIS) software.  \n​Georeferencer: Allows map and scan images to be linked to real geographic coordinates (WGS 84 and UTM) using point of interest"
+            "fr": "Map Suite est une application Android professionnelle qui combine deux outils clés en une interface transparente pour les ingénieurs, les chercheurs et les professionnels du domaine :  \n​Téléchargeur de cartes : il permet de télécharger des cartes et des tuiles en ligne (régulières, par satellite ou intégrées) pour une utilisation hors ligne, avec la possibilité de gérer les zones enregistrées et de les exporter dans des formats professionnels tels que MBTiles et GeoTIFF compatibles avec les logiciels de systèmes d'information géographique (SIG).  \n​Georeferencer : permet de relier des images cartographiques et numérisées à des coordonnées géographiques réelles (WGS 84 et UTM) à l'aide de points de contrôle (GCPs), avec prise en charge de fonctions avancées telles que le calcul de l'erreur de précision (RMSE) et le recadrage des cartes (Crop).",
+            "en": "Map Suite is a professional Android app that combines two key tools into one seamless interface for engineers, researchers, and professionals in the field:  \n​Map Downloader: It allows downloading maps and tiles online (regular, satellite, or built-in) for offline use, with the ability to manage saved areas and export them in professional formats such as MBTiles and GeoTIFF compatible with Geographic Information Systems (GIS) software.  \n​Georeferencer: Allows map and scan images to be linked to real geographic coordinates (WGS 84 and UTM) using ground control points (GCPs), with support for advanced features such as accuracy error calculation (RMSE) and map cropping (Crop)."
         },
         "version": "v1.4.7",
         "size": "52.2 MB",
@@ -149,6 +218,7 @@
         "icon": "fa-solid fa-code",
         "color": "from-blue-500 to-indigo-600",
         "image": "showroom.png",
+        "playstore_url": "",   // ضع رابط Google Play هنا ليظهر الزر
         "download_url": "https://drive.google.com/file/d/1-Qm7uLuEiO4xowYPfWYTGYgLACi_4e-7/view?usp=drivesdk",
         "screenshots": [
             "showroom.png"
@@ -173,6 +243,7 @@
         "icon": "fa-solid fa-code",
         "color": "from-blue-500 to-indigo-600",
         "image": "triang.png",
+        "playstore_url": "",   // ضع رابط Google Play هنا ليظهر الزر
         "download_url": "https://drive.google.com/file/d/1P9Ia2HrgE6FrS8bHM2lo-HKRnwCR6eCH/view?usp=drivesdk",
         "guide_url": "",
         "screenshots": [
@@ -202,6 +273,7 @@
         "icon": "fa-solid fa-code",
         "color": "from-blue-500 to-indigo-600",
         "image": "debt.png",
+        "playstore_url": "",   // ضع رابط Google Play هنا ليظهر الزر
         "download_url": "https://drive.google.com/file/d/1exd-xt8vUyJvVHelNeDAk7RZK2NTNy0z/view?usp=drivesdk",
         "screenshots": [
             "Screenshot_2026-10-16-15-38-09-028-edit_org.samir.debtmanager.jpg",
@@ -229,6 +301,7 @@
         "icon": "fa-solid fa-code",
         "color": "from-blue-500 to-indigo-600",
         "image": "irg.png",
+        "playstore_url": "",   // ضع رابط Google Play هنا ليظهر الزر
         "download_url": "https://drive.google.com/file/d/1aCuXea5Zs-Y6BysdR8mX5BKnNVbM1_2A/view?usp=drivesdk",
         "screenshots": [
             "Screenshot_2026-10-18-09-58-43-671_org.irgcalculator.irgcalculator.jpg",
@@ -256,6 +329,7 @@
         "icon": "fa-solid fa-code",
         "color": "from-blue-500 to-indigo-600",
         "image": "duane.png",
+        "playstore_url": "",   // ضع رابط Google Play هنا ليظهر الزر
         "download_url": "https://drive.google.com/file/d/1jrFv7sQ_VBMt-W8ch41KxwPJotHYBnoj/view?usp=drivesdk",
         "screenshots": [
             "Screenshot_2026-10-18-23-31-23-582-edit_org.douane.douanecalculator.jpg",
@@ -281,6 +355,9 @@
             ar: {
                 siteTitle: "TechVault DZ",
                 siteSubtitle: "الخزنة الجزائرية للبرمجيات والتطبيقات",
+                heroBadge: "صنع في الجزائر",
+                heroTitle: "حمّل تطبيقاتك من مكان واحد",
+                heroSub: "تطبيقات وبرامج جزائرية موثوقة، جاهزة للتحميل المباشر.",
                 searchPlaceholder: "ابحث عن برنامج أو تطبيق...",
                 allApps: "الكل",
                 desktopApps: "برامج الكمبيوتر",
@@ -289,8 +366,14 @@
                 size: "الحجم",
                 updated: "آخر تحديث",
                 userGuide: "دليل الاستخدام",
-                download: "تحميل",
+                download: "تحميل مباشر",
+                playStore: "Google Play",
                 screenshots: "لقطات الشاشة",
+                readMore: "قراءة المزيد",
+                readLess: "عرض أقل",
+                noResults: "لا توجد نتائج مطابقة لبحثك.",
+                contactUs: "تواصل معنا",
+                followUs: "تابعنا",
                 footerText: "صنع في الجزائر 🇩🇿",
                 visitors: "عدد الزوار",
                 downloads: "تحميل"
@@ -298,6 +381,9 @@
             fr: {
                 siteTitle: "TechVault DZ",
                 siteSubtitle: "Votre coffre-fort numérique DZ",
+                heroBadge: "Fait en Algérie",
+                heroTitle: "Téléchargez vos applications au même endroit",
+                heroSub: "Des applications et logiciels algériens fiables, prêts à être téléchargés directement.",
                 searchPlaceholder: "Rechercher un logiciel ou une application...",
                 allApps: "Tous",
                 desktopApps: "Logiciels PC",
@@ -306,8 +392,14 @@
                 size: "Taille",
                 updated: "Dernière mise à jour",
                 userGuide: "Guide d'utilisation",
-                download: "Télécharger",
+                download: "Téléchargement direct",
+                playStore: "Google Play",
                 screenshots: "Captures d'écran",
+                readMore: "Lire la suite",
+                readLess: "Réduire",
+                noResults: "Aucun résultat ne correspond à votre recherche.",
+                contactUs: "Contactez-nous",
+                followUs: "Suivez-nous",
                 footerText: "Fait en Algérie 🇩🇿",
                 visitors: "Visiteurs",
                 downloads: "téléchargements"
@@ -315,6 +407,9 @@
             en: {
                 siteTitle: "TechVault DZ",
                 siteSubtitle: "Your DZ Smart Software Vault",
+                heroBadge: "Made in Algeria",
+                heroTitle: "Download your apps from one place",
+                heroSub: "Reliable Algerian apps and software, ready for direct download.",
                 searchPlaceholder: "Search for software or app...",
                 allApps: "All",
                 desktopApps: "Desktop Apps",
@@ -323,8 +418,14 @@
                 size: "Size",
                 updated: "Last updated",
                 userGuide: "User Guide",
-                download: "Download",
+                download: "Direct Download",
+                playStore: "Google Play",
                 screenshots: "Screenshots",
+                readMore: "Read more",
+                readLess: "Show less",
+                noResults: "No results match your search.",
+                contactUs: "Contact us",
+                followUs: "Follow us",
                 footerText: "Made in Algeria 🇩🇿",
                 visitors: "Visitors",
                 downloads: "downloads"
@@ -347,14 +448,6 @@
             gc.src = '//gc.zgo.at/count.js';
             gc.setAttribute('data-goatcounter', GC_BASE + '/count');
             document.head.appendChild(gc);
-        }
-
-        // المسار يجب أن يبدأ بشرطة مائلة (حسب وثائق GoatCounter)
-        function fetchCount(path) {
-            return fetch(`${GC_BASE}/counter/${encodeURIComponent(path)}.json`)
-                .then(r => r.ok ? r.json() : Promise.reject())
-                .then(d => d.count)
-                .catch(() => null);
         }
 
         function applyCounts() {
@@ -402,23 +495,41 @@
                 .catch(() => {});
         }
 
-        let currentLang = 'ar';
+        // ============ اللغة: لغة الجهاز، وإلا الإنجليزية ============
+        function detectLang() {
+            try {
+                const saved = localStorage.getItem('lang');   // اختيار المستخدم اليدوي له الأولوية
+                if (saved && translations[saved]) return saved;
+            } catch (e) {}
+            const code = String(navigator.language || (navigator.languages && navigator.languages[0]) || 'en')
+                .toLowerCase().slice(0, 2);
+            return translations[code] ? code : 'en';
+        }
+
+        let currentLang = detectLang();
         let currentCategory = 'all';
 
+        function onLangSelect(lang) {
+            try { localStorage.setItem('lang', lang); } catch (e) {}
+            changeLanguage(lang);
+        }
+
         function changeLanguage(lang) {
+            if (!translations[lang]) lang = 'en';
             currentLang = lang;
             const html = document.getElementById('htmlRoot');
             html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
             html.setAttribute('lang', lang);
+            document.getElementById('langSelect').value = lang;
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) el.innerText = translations[lang][key];
+                if (translations[lang][key]) el.textContent = translations[lang][key];
             });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
                 if (translations[lang][key]) el.placeholder = translations[lang][key];
             });
-            filterProducts();
+            setCategory(currentCategory);
         }
 
         function toggleTheme() {
@@ -426,29 +537,31 @@
             const icon = document.getElementById('themeIcon');
             if (html.classList.contains('dark')) {
                 html.classList.remove('dark');
-                icon.className = "fa-solid fa-moon text-xs sm:text-sm text-gray-600";
-                localStorage.setItem('theme', 'light');
+                icon.className = "fa-solid fa-moon text-sm text-gray-600";
+                try { localStorage.setItem('theme', 'light'); } catch (e) {}
             } else {
                 html.classList.add('dark');
-                icon.className = "fa-solid fa-sun text-xs sm:text-sm text-yellow-400";
-                localStorage.setItem('theme', 'dark');
+                icon.className = "fa-solid fa-sun text-sm text-yellow-400";
+                try { localStorage.setItem('theme', 'dark'); } catch (e) {}
             }
         }
 
-        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-            document.getElementById('themeIcon').className = "fa-solid fa-sun text-xs sm:text-sm text-yellow-400";
-        }
+        (function initTheme() {
+            let saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').className = "fa-solid fa-sun text-sm text-yellow-400";
+            }
+        })();
+
+        const TAB_ON = "px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-600/25 transition";
+        const TAB_OFF = "px-5 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-emerald-50 dark:hover:bg-gray-700 transition";
 
         function setCategory(cat) {
             currentCategory = cat;
             ['all', 'desktop', 'android'].forEach(c => {
-                const btn = document.getElementById(`cat-${c}`);
-                if (c === cat) {
-                    btn.className = "px-5 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white shadow-md shadow-emerald-600/20 transition";
-                } else {
-                    btn.className = "px-5 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition";
-                }
+                document.getElementById(`cat-${c}`).className = c === cat ? TAB_ON : TAB_OFF;
             });
             filterProducts();
         }
@@ -477,10 +590,17 @@
             return escapeHtml(v);
         }
 
+        function toggleDesc(btn) {
+            const p = btn.previousElementSibling;
+            const open = p.classList.toggle('desc-clamp') === false;
+            btn.textContent = translations[currentLang][open ? 'readLess' : 'readMore'];
+        }
+
         function filterProducts() {
             const query = document.getElementById('searchInput').value.toLowerCase();
             const grid = document.getElementById('productsGrid');
             grid.innerHTML = '';
+            const t = translations[currentLang];
 
             const filtered = products.filter(p => {
                 const matchesCat = currentCategory === 'all' || p.category === currentCategory;
@@ -490,101 +610,147 @@
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">لا توجد نتائج مطابقة لبحثك.</div>`;
+                grid.innerHTML = `<div class="col-span-full text-center py-16 text-gray-400"><i class="fa-regular fa-face-frown text-4xl mb-3 block"></i>${t.noResults}</div>`;
                 return;
             }
 
-            filtered.forEach(p => {
+            let html = '';
+            filtered.forEach((p, idx) => {
                 const name = escapeHtml(p.name[currentLang] || p.name['ar']);
-                const desc = escapeHtml(p.desc[currentLang] || p.desc['ar']);
-                const t = translations[currentLang];
-                const downloadUrl = p.download_url && p.download_url.trim() !== "" ? p.download_url : "#";
+                const rawDesc = p.desc[currentLang] || p.desc['ar'] || '';
+                const desc = escapeHtml(rawDesc);
+                const longDesc = rawDesc.length > 260 || (rawDesc.match(/\n/g) || []).length > 4;
+                const downloadUrl = safeUrl(p.download_url) || '#';
+                const playUrl = safeUrl(p.playstore_url);
                 const hasShots = Array.isArray(p.screenshots) && p.screenshots.length > 0;
-                const updatedText = formatDate(p.updated) || '—';
+                const updatedText = formatDate(p.updated);
                 const guideUrl = safeUrl(p.guide_url);
 
-                const updatedRow = `
-                                <div class="flex items-center gap-1.5">
-                                    <i class="fa-regular fa-calendar-check text-emerald-600"></i>
-                                    <span>${t.updated}: <strong class="text-gray-700 dark:text-gray-200">${updatedText}</strong></span>
-                                </div>`;
-
-                const guideBtn = guideUrl ? `
-                            <a href="${guideUrl}" target="_blank" rel="noopener" class="w-full border border-emerald-600 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
-                                <i class="fa-solid fa-book-open"></i>
-                                <span>${t.userGuide}</span>
-                            </a>` : '';
-
                 const iconOrImage = p.image
-                    ? `<img src="${p.image}" alt="${name}" class="w-14 h-14 rounded-2xl object-cover shadow-md group-hover:scale-105 transition-transform">`
-                    : `<div class="w-14 h-14 rounded-2xl bg-gradient-to-tr ${p.color} flex items-center justify-center text-white text-2xl shadow-md group-hover:scale-105 transition-transform"><i class="${p.icon}"></i></div>`;
+                    ? `<img src="${p.image}" alt="${name}" class="w-16 h-16 rounded-2xl object-cover shadow-lg ring-2 ring-white dark:ring-gray-700 group-hover:scale-105 group-hover:-rotate-3 transition-transform duration-300">`
+                    : `<div class="w-16 h-16 rounded-2xl bg-gradient-to-tr ${p.color} flex items-center justify-center text-white text-2xl shadow-lg group-hover:scale-105 transition-transform"><i class="${p.icon}"></i></div>`;
 
-                const shotsBtn = hasShots ? `
-                    <button onclick="openGallery(${p.id})" class="w-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
-                        <i class="fa-solid fa-images"></i>
-                        <span>${t.screenshots} (${p.screenshots.length})</span>
-                    </button>` : '';
+                const catClass = p.category === 'desktop'
+                    ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300'
+                    : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+                const catIcon = p.category === 'desktop' ? 'fa-desktop' : 'fa-brands fa-android';
 
-                grid.innerHTML += `
-                    <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-3xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+                const statTile = (icon, label, value, extra = '') => `
+                    <div class="rounded-2xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-700/60 px-2 py-2.5 text-center min-w-0">
+                        <i class="${icon} text-emerald-600 text-sm"></i>
+                        <div class="text-[11px] text-gray-400 mt-0.5 truncate">${label}</div>
+                        <div class="font-bold text-sm text-gray-700 dark:text-gray-100 truncate" ${extra}>${value}</div>
+                    </div>`;
+
+                const updatedRow = updatedText ? `
+                    <div class="flex items-center justify-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+                        <i class="fa-regular fa-calendar-check text-emerald-600"></i>
+                        <span>${t.updated}: <strong class="text-gray-700 dark:text-gray-200">${updatedText}</strong></span>
+                    </div>` : '';
+
+                const shots = hasShots ? p.screenshots.slice(0, 6) : [];
+                const extra = hasShots ? p.screenshots.length - shots.length : 0;
+                const shotsStrip = hasShots ? `
+                    <div class="mt-5">
+                        <div class="flex items-center gap-2 mb-2 text-xs font-bold text-gray-500 dark:text-gray-400">
+                            <i class="fa-solid fa-images text-emerald-600"></i><span>${t.screenshots} (${p.screenshots.length})</span>
+                        </div>
+                        <div class="-mx-1 px-1 flex gap-2.5 overflow-x-auto pb-2 snap-x snap-mandatory">
+                            ${shots.map((src, i) => `
+                                <button onclick="openGallery(${p.id}, ${i})" class="relative flex-shrink-0 snap-start h-44 min-w-[6rem] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition bg-gray-100 dark:bg-gray-900">
+                                    <img src="${escapeHtml(src)}" loading="lazy" alt="" class="h-full w-auto max-w-none object-cover">
+                                    ${(i === shots.length - 1 && extra > 0) ? `<span class="absolute inset-0 bg-black/55 text-white font-bold text-lg flex items-center justify-center">+${extra}</span>` : ''}
+                                </button>`).join('')}
+                        </div>
+                    </div>` : '';
+
+                const secondary = [];
+                if (guideUrl) secondary.push(`
+                    <a href="${guideUrl}" target="_blank" rel="noopener" class="border border-emerald-600/60 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-book-open"></i><span>${t.userGuide}</span>
+                    </a>`);
+                const secondaryRow = secondary.length
+                    ? `<div class="grid ${secondary.length === 2 ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5">${secondary.join('')}</div>` : '';
+
+                const playBtn = playUrl ? `
+                    <a href="${playUrl}" target="_blank" rel="noopener" aria-label="Google Play" class="flex-shrink-0 bg-gray-900 hover:bg-black dark:bg-white dark:hover:bg-gray-100 text-white dark:text-gray-900 font-bold px-4 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow-lg">
+                        <i class="fa-brands fa-google-play text-base"></i><span>${t.playStore}</span>
+                    </a>` : '';
+
+                html += `
+                    <article class="card-anim group relative bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 rounded-3xl p-6 shadow-sm hover:shadow-2xl hover:shadow-emerald-900/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden" style="animation-delay:${Math.min(idx, 8) * 70}ms">
+                        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 opacity-70 group-hover:opacity-100 transition"></div>
                         <div>
-                            <div class="flex items-start justify-between gap-4 mb-4">
-                                <div class="flex items-center gap-3">
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <div class="flex items-center gap-3.5 min-w-0">
                                     ${iconOrImage}
-                                    <div>
-                                        <h3 class="font-bold text-lg">${name}</h3>
-                                        <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${p.category === 'desktop' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'}">${p.category.toUpperCase()}</span>
+                                    <div class="min-w-0">
+                                        <h3 class="font-extrabold text-lg leading-snug">${name}</h3>
+                                        <span class="inline-flex items-center gap-1.5 text-[11px] mt-1 px-2.5 py-0.5 rounded-full font-bold ${catClass}"><i class="${catIcon}"></i>${p.category.toUpperCase()}</span>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-1 text-amber-500 font-bold text-sm">
-                                    <i class="fa-solid fa-star text-xs"></i>
-                                    <span>${p.rating}</span>
+                                <div class="flex items-center gap-1 text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 px-2 py-1 rounded-lg font-bold text-sm flex-shrink-0">
+                                    <i class="fa-solid fa-star text-xs"></i><span>${p.rating}</span>
                                 </div>
                             </div>
-                            <p class="text-gray-600 dark:text-gray-300 text-sm mb-6">${desc}</p>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed whitespace-pre-line ${longDesc ? 'desc-clamp' : ''}">${desc}</p>
+                            ${longDesc ? `<button onclick="toggleDesc(this)" class="text-emerald-600 dark:text-emerald-400 text-xs font-bold mt-1.5 hover:underline">${t.readMore}</button>` : ''}
+                            ${shotsStrip}
                         </div>
-                        <div class="space-y-3">
-                            <div class="space-y-1.5 text-xs text-gray-500 dark:text-gray-400 pt-3 border-t border-gray-100 dark:border-gray-700">
-                                <div class="flex items-center justify-between">
-                                    <span>${t.version}: <strong class="text-gray-700 dark:text-gray-200">${p.version}</strong></span>
-                                    <span>${t.size}: <strong class="text-gray-700 dark:text-gray-200">${p.size}</strong></span>
-                                    <span title="${t.downloads}"><i class="fa-solid fa-download"></i> <strong class="text-gray-700 dark:text-gray-200" data-dl="${p.id}">0</strong></span>
-                                </div>${updatedRow}
+                        <div class="space-y-3 mt-6">
+                            <div class="grid grid-cols-3 gap-2">
+                                ${statTile('fa-solid fa-code-branch', t.version, escapeHtml(p.version), 'dir="ltr"')}
+                                ${statTile('fa-solid fa-hard-drive', t.size, escapeHtml(p.size), 'dir="ltr"')}
+                                ${statTile('fa-solid fa-download', t.downloads, '0', `data-dl="${p.id}"`)}
                             </div>
-                            ${shotsBtn}
-                            <a href="${downloadUrl}" target="_blank" rel="noopener" onclick="trackDownload(${p.id})" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 text-sm">
-                                <i class="fa-solid fa-download"></i>
-                                <span>${t.download}</span>
-                            </a>${guideBtn}
+                            ${updatedRow}
+                            ${secondaryRow}
+                            <div class="flex gap-2.5">
+                                <a href="${downloadUrl}" target="_blank" rel="noopener" onclick="trackDownload(${p.id})" class="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-600/30 hover:shadow-emerald-600/50 text-sm">
+                                    <i class="fa-solid fa-cloud-arrow-down text-base"></i><span>${t.download}</span>
+                                </a>
+                                ${playBtn}
+                            </div>
                         </div>
-                    </div>
-                `;
+                    </article>`;
             });
+            grid.innerHTML = html;
             applyCounts();
         }
 
         // ============ Gallery Logic ============
-        function openGallery(productId) {
+        let galleryShots = [], galleryIdx = 0;
+
+        function showShot(i) {
+            const n = galleryShots.length;
+            if (!n) return;
+            galleryIdx = (i + n) % n;
+            document.getElementById('galleryMainImg').src = galleryShots[galleryIdx];
+            [...document.getElementById('galleryThumbs').children].forEach((c, k) => {
+                c.className = "w-16 h-16 rounded-lg object-cover cursor-pointer border-2 flex-shrink-0 transition " +
+                    (k === galleryIdx ? "border-emerald-500" : "border-transparent hover:border-emerald-300");
+                if (k === galleryIdx) c.scrollIntoView({ block: 'nearest', inline: 'center' });
+            });
+        }
+
+        function galleryStep(d) { showShot(galleryIdx + d); }
+
+        function openGallery(productId, startIdx = 0) {
             const p = products.find(x => x.id === productId);
             if (!p || !Array.isArray(p.screenshots) || p.screenshots.length === 0) return;
-            const modal = document.getElementById('galleryModal');
-            const main = document.getElementById('galleryMainImg');
+            galleryShots = p.screenshots;
             const thumbs = document.getElementById('galleryThumbs');
-            main.src = p.screenshots[0];
             thumbs.innerHTML = '';
-            p.screenshots.forEach((ss, i) => {
+            galleryShots.forEach((ss, i) => {
                 const img = document.createElement('img');
                 img.src = ss;
-                img.className = "w-16 h-16 rounded-lg object-cover cursor-pointer border-2 flex-shrink-0 transition " + (i === 0 ? "border-emerald-500" : "border-transparent hover:border-emerald-300");
-                img.onclick = () => {
-                    main.src = ss;
-                    [...thumbs.children].forEach(c => c.className = "w-16 h-16 rounded-lg object-cover cursor-pointer border-2 flex-shrink-0 transition border-transparent hover:border-emerald-300");
-                    img.className = "w-16 h-16 rounded-lg object-cover cursor-pointer border-2 flex-shrink-0 transition border-emerald-500";
-                };
+                img.onclick = () => showShot(i);
                 thumbs.appendChild(img);
             });
+            const modal = document.getElementById('galleryModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            showShot(startIdx);
         }
 
         function closeGallery(event) {
@@ -596,11 +762,12 @@
 
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') closeGallery();
+            if (e.key === 'ArrowLeft') galleryStep(document.documentElement.dir === 'rtl' ? 1 : -1);
+            if (e.key === 'ArrowRight') galleryStep(document.documentElement.dir === 'rtl' ? -1 : 1);
         });
 
-        filterProducts();
+        changeLanguage(currentLang);
         loadCounts();
     </script>
 </body>
 </html>
-
